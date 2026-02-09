@@ -1,0 +1,58 @@
+CREATE DATABASE IF NOT EXISTS criminal_system;
+USE criminal_system;
+
+-- Table for login users
+CREATE TABLE IF NOT EXISTS users (
+    username VARCHAR(50) PRIMARY KEY,
+    password VARCHAR(50)
+);
+
+-- Add default admin user
+INSERT INTO users (username, password) 
+VALUES ('admin', 'admin123')
+ON DUPLICATE KEY UPDATE password='admin123';
+
+
+-- Table for criminal records
+DROP TABLE IF EXISTS criminal_system;
+
+CREATE TABLE IF NOT EXISTS criminal_records (
+    VAR_CASEID INT PRIMARY KEY,
+    VAR_CRIMINAL_NAME VARCHAR(100),
+    VAR_CRIMINAL_TYPE VARCHAR(100),
+    VAR_ARREST_DATE VARCHAR(50),
+    VAR_ADDRESS VARCHAR(255),
+    VAR_OCCUPATION VARCHAR(100),
+    VAR_CRIMINAL_NO VARCHAR(50),
+    VAR_NICK_NAME VARCHAR(100),
+    VAR_DATE_OF_CRIME VARCHAR(50),
+    VAR_AGE VARCHAR(10),
+    VAR_BIRTH_MARK VARCHAR(255),
+    VAR_FATHER_NAME VARCHAR(100),
+    VAR_GENDER VARCHAR(10),
+    VAR_MOST_WANTED VARCHAR(10)
+);
+
+SHOW TABLES;
+DESCRIBE criminal_records;
+
+select * from criminal_records;
+
+USE criminal_system;
+SELECT * FROM criminal_records LIMIT 0, 1000;
+
+CREATE TABLE crime_details (
+    VAR_CASEID INT PRIMARY KEY,
+    VAR_SECTION_APPLIED VARCHAR(100),
+    VAR_POLICE_STATION VARCHAR(100),
+    VAR_CRIME_PLACE VARCHAR(255),
+    VAR_VICTIM_NAME VARCHAR(100),
+    VAR_CRIME_DETAILS TEXT,
+    FOREIGN KEY (VAR_CASEID) REFERENCES criminal_records(VAR_CASEID)
+);
+
+SELECT * FROM crime_details;
+
+DESCRIBE criminal_records;
+
+DESCRIBE crime_details;
